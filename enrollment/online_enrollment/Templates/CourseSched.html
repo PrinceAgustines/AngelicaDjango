@@ -1,0 +1,51 @@
+{% load static %}
+
+{% block css %}
+<link rel="stylesheet" href="{% static 'css/general.css' %}">
+<link rel="stylesheet" href="{% static 'css/navbar.css' %}">
+{% endblock %}
+
+{% block title %}
+<title>Course Schedule</title>
+{% endblock %}
+
+{% block content %}
+
+<!-- Navbar -->
+<nav class="navbar">
+  <div class="nav-container">
+    <div class="nav-logo">☕ MingMeow University</div>
+    <ul class="nav-links">
+      <li><a href="{% url 'studentform' %}">Students</a></li>
+      <li><a href="{% url 'courseschedule' %}">Course Schedule</a></li>
+      <li><a href="{% url 'enrollmentapp' %}">Application</a></li>
+      <li><a href="{% url 'studentorgs' %}">Organization</a></li>
+      <li><a href="{% url 'parentinfoform' %}">Parents Info</a></li>
+      <!-- Logout button -->
+      <li><a href="{% url 'logout' %}" class="logout-btn">Logout</a></li>
+    </ul>
+  </div>
+</nav>
+
+<h1>COURSE SCHEDULE</h1>
+
+<form method="POST">
+  {% csrf_token %}
+  {{ form.as_p }}
+  <button type="submit">Submit</button>
+</form>
+
+<div class="container">
+  {% for x in courseschedule %}
+  <div class="students">
+    <h3>Student {{ forloop.counter }}</h3>
+    <div class="info-row"><strong>Student ID:</strong> <span>{{ x.student_id }}</span></div>
+    <div class="info-row"><strong>Course ID:</strong> <span>{{ x.course_id }}</span></div>
+    <div class="info-row"><strong>Time:</strong> <span>{{ x.time }}</span></div>
+    <div class="info-row"><strong>Day:</strong> <span>{{ x.day }}</span></div>
+    <div class="info-row"><strong>Room:</strong> <span>{{ x.room }}</span></div>
+  </div>
+  {% endfor %}
+</div>
+
+{% endblock %}

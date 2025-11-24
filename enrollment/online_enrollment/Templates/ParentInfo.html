@@ -1,0 +1,57 @@
+{% comment %} {% extends "layout.html" %} {% endcomment %}
+
+{% load static %}
+
+{% block css %}
+<link rel="stylesheet" href="{% static 'css/general.css' %}">
+<link rel="stylesheet" href="{% static 'css/navbar.css' %}">
+{% endblock %}
+
+{% block title %}
+<title>PARENTS INFO</title>
+{% endblock %}
+
+{% block content %}
+
+<!-- Navbar -->
+<nav class="navbar">
+  <div class="nav-container">
+    <div class="nav-logo">☕ MingMeow University</div>
+    <ul class="nav-links">
+      <li><a href="{% url 'studentform' %}">Students</a></li>
+      <li><a href="{% url 'courseschedule' %}">Course Schedule</a></li>
+      <li><a href="{% url 'enrollmentapp' %}">Application</a></li>
+      <li><a href="{% url 'studentorgs' %}">Organization</a></li>
+      <li><a href="{% url 'parentinfoform' %}">Parents Info</a></li>
+      <!-- Logout button -->
+      <li><a href="{% url 'logout' %}" class="logout-btn">Logout</a></li>
+    </ul>
+  </div>
+</nav>
+
+  <h1>PARENTS INFORMATION</h1>
+
+  <!-- Form for adding new parent information -->
+  <form method="POST">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit">Submit</button>
+  </form>
+
+  <div class="container">
+    {% if parentinfoform %}
+      {% for x in parentinfoform %}
+      <div class="parents">
+        <h3>Parent Info {{ forloop.counter }}</h3>
+        <div class="info-row"><strong>Parents Name:</strong> <span>{{ x.parents_name }}</span></div>
+        <div class="info-row"><strong>Contact Info:</strong> <span>{{ x.contact_info }}</span></div>
+        <div class="info-row"><strong>Parents Birthdate:</strong> <span>{{ x.parents_birthdate }}</span></div>
+        <div class="info-row"><strong>Student ID:</strong> <span>{{ x.student_id }}</span></div>
+        <div class="info-row"><strong>Relationship to Student:</strong> <span>{{ x.relationship_to_student }}</span></div>
+      </div>
+      {% endfor %}
+    {% else %}
+      <p>No parent information found.</p>
+    {% endif %}
+  </div>
+{% endblock %}

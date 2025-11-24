@@ -1,0 +1,79 @@
+/* General Body */
+body {
+  font-family: 'Arial', sans-serif;
+  background-color: #f5f0e1; /* light coffee cream */
+  color: #4b3e2a; /* coffee brown */
+  margin: 0;
+  padding: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+}
+
+/* Login Card */
+.login-container {
+  background-color: #fff8f0;
+  border: 1px solid #d4b996;
+  border-radius: 10px;
+  padding: 30px;
+  width: 350px;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+  text-align: center;
+}
+
+/* Image Section */
+.image-section img {
+  width: 80px;
+  margin-bottom: 15px;
+}
+
+/* Titles */
+.title {
+  font-size: 1.5em;
+  margin-bottom: 20px;
+}
+
+/* Form Elements */
+.login-container input[type="text"],
+.login-container input[type="password"] {
+  width: 100%;
+  padding: 8px;
+  margin-bottom: 15px;
+  border: 1px solid #d4b996;
+  border-radius: 5px;
+  background-color: #fff8f0;
+  color: #4b3e2a;
+  font-size: 1em;
+}
+
+/* Buttons */
+.login-btn {
+  width: 100%;
+  padding: 10px;
+  border: none;
+  border-radius: 5px;
+  background-color: #6f4e37;
+  color: #fff0d4;
+  font-weight: bold;
+  cursor: pointer;
+  margin-top: 10px;
+}
+.login-btn:hover {
+  background-color: #5a3e2a;
+}
+
+/* Links */
+.login-container a {
+  text-decoration: none;
+  color: #6f4e37;
+}
+.login-container a:hover {
+  color: #5a3e2a;
+}
+
+/* Signup text */
+.signup {
+  font-size: 0.9em;
+  margin-top: 15px;
+}

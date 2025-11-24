@@ -1,0 +1,65 @@
+.navbar {
+    background-color: #6f4e37; /* dark coffee */
+    padding: 10px 20px;
+    display: flex;
+    justify-content: space-between; /* logo left, links right */
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.nav-logo {
+    font-weight: bold;
+    color: #fff0d4;
+    font-size: 1.3em;
+}
+
+/* Make nav-links container align right */
+.nav-links {
+    display: flex;
+    gap: 20px;
+    list-style: none;
+    margin-left: auto;  /* pushes links to the right */
+    margin-right: 0;    /* ensure no extra spacing */
+    padding: 0;
+}
+
+.nav-links li {
+    display: inline-block;
+}
+
+.nav-links li a {
+    color: #fff0d4;
+    text-decoration: none;
+    font-weight: bold;
+    padding: 5px 10px;
+    border-radius: 5px;
+}
+
+.nav-links li a:hover {
+    background-color: #5a3e2a;
+    color: #f5f0e1;
+}
+
+/* Toggle button for mobile */
+.nav-toggle {
+    display: none;
+    font-size: 1.5em;
+    cursor: pointer;
+    color: #fff0d4;
+}
+
+/* Responsive Navbar */
+@media (max-width: 768px) {
+    .nav-links {
+        flex-direction: column;
+        width: 100%;
+        display: none; /* hidden by default */
+        margin-left: 0; /* reset for mobile */
+    }
+    .nav-links.active {
+        display: flex;
+    }
+    .nav-toggle {
+        display: block;
+    }
+}

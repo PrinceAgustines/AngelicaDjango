@@ -1,0 +1,51 @@
+{% load static %}
+
+{% block css %}
+<link rel="stylesheet" href="{% static 'css/general.css' %}">
+<link rel="stylesheet" href="{% static 'css/navbar.css' %}">
+{% endblock %}
+
+{% block title %}
+<title>STUDENT ORGANIZATIONS</title>
+{% endblock %}
+
+{% block content %}
+
+<!-- Navbar -->
+<nav class="navbar">
+  <div class="nav-container">
+    <div class="nav-logo">☕ MingMeow University</div>
+    <ul class="nav-links">
+      <li><a href="{% url 'studentform' %}">Students</a></li>
+      <li><a href="{% url 'courseschedule' %}">Course Schedule</a></li>
+      <li><a href="{% url 'enrollmentapp' %}">Application</a></li>
+      <li><a href="{% url 'studentorgs' %}">Organization</a></li>
+      <li><a href="{% url 'parentinfoform' %}">Parents Info</a></li>
+      <!-- Logout button -->
+      <li><a href="{% url 'logout' %}" class="logout-btn">Logout</a></li>
+    </ul>
+  </div>
+</nav>
+
+<h1>STUDENT ORGANIZATIONS</h1>
+
+<form method="POST">
+  {% csrf_token %}
+  {{ form.as_p }}
+  <button type="submit">Submit</button>
+</form>
+
+<div class="container">
+  {% for x in studentorgs %}
+  <div class="students">
+    <h3>Student {{ forloop.counter }}</h3>
+    <div class="info-row"><strong>Organization ID:</strong> <span>{{ x.organization_id }}</span></div>
+    <div class="info-row"><strong>Organization Name:</strong> <span>{{ x.organization_name }}</span></div>
+    <div class="info-row"><strong>Description:</strong> <span>{{ x.description }}</span></div>
+    <div class="info-row"><strong>Adviser:</strong> <span>{{ x.adviser }}</span></div>
+    <div class="info-row"><strong>Membership:</strong> <span>{{ x.membership }}</span></div>
+  </div>
+  {% endfor %}
+</div>
+
+{% endblock %}

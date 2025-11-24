@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  {% load static %}
+  {% block css %}
+  <!-- Default CSS for navbar and general layout -->
+  <link rel="stylesheet" href="{% static 'css/navbar.css' %}">
+  {% endblock %}
+
+  {% block title %}
+  <title>Home</title>
+  {% endblock %}
+</head>
+<body>
+<!-- Navbar -->
+<nav class="navbar">
+  <div class="nav-container">
+    <div class="nav-logo">☕ MingMeow University</div>
+    <ul class="nav-links">
+      <li><a href="{% url 'studentform' %}">Students</a></li>
+      <li><a href="{% url 'courseschedule' %}">Course Schedule</a></li>
+      <li><a href="{% url 'enrollmentapp' %}">Application</a></li>
+      <li><a href="{% url 'studentorgs' %}">Organization</a></li>
+      <li><a href="{% url 'parentinfoform' %}">Parents Info</a></li>
+      <!-- Logout button -->
+      <li><a href="{% url 'logout' %}" class="logout-btn">Logout</a></li>
+    </ul>
+  </div>
+</nav>
+
+  <div class="content">
+    {% block content %}
+    {% endblock %}
+  </div>
+
+</body>
+</html>

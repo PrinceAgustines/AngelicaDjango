@@ -1,0 +1,54 @@
+{% load static %}
+
+
+{% block css %}
+<link rel="stylesheet" href="{% static 'css/general.css' %}">
+<link rel="stylesheet" href="{% static 'css/navbar.css' %}">
+{% endblock %}
+
+{% block title %}
+<title>APPLICATION</title>
+{% endblock %}
+
+{% block content %}
+<!-- Navbar -->
+<nav class="navbar">
+  <div class="nav-container">
+    <div class="nav-logo">☕ MingMeow University</div>
+    <ul class="nav-links">
+      <li><a href="{% url 'studentform' %}">Students</a></li>
+      <li><a href="{% url 'courseschedule' %}">Course Schedule</a></li>
+      <li><a href="{% url 'enrollmentapp' %}">Application</a></li>
+      <li><a href="{% url 'studentorgs' %}">Organization</a></li>
+      <li><a href="{% url 'parentinfoform' %}">Parents Info</a></li>
+      <!-- Logout button -->
+      <li><a href="{% url 'logout' %}" class="logout-btn">Logout</a></li>
+    </ul>
+  </div>
+</nav>
+  <h1>ENROLLEES</h1>
+
+  <!-- Form for adding new enrollees -->
+  <form method="POST">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit">Submit</button>
+  </form>
+
+  <div class="container">
+    {% if enrollmentapp %}
+      {% for x in enrollmentapp %}
+      <div class="APPLICATION">
+        <h3>Enrollee {{ forloop.counter }}</h3>
+        <div class="info-row"><strong>Student ID:</strong> <span>{{ x.student_id }}</span></div>
+        <div class="info-row"><strong>Student Name:</strong> <span>{{ x.student_name }}</span></div>
+        <div class="info-row"><strong>Course Applied For:</strong> <span>{{ x.course_applied_for }}</span></div>
+        <div class="info-row"><strong>Course Status:</strong> <span>{{ x.course_status }}</span></div>
+        <div class="info-row"><strong>Application Date:</strong> <span>{{ x.application_date|date:"d-m-y" }}</span></div>
+      </div>
+      {% endfor %}
+    {% else %}
+      <p>No enrollees found.</p>
+    {% endif %}
+  </div>
+{% endblock %}
